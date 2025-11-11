@@ -7,20 +7,32 @@ using namespace std;
 #define N_ITERATIONS 100
 #define INT_PART_PI 3
 #define HEX_ARR "0123456789ABCDEF"
+#define SCORE 0.000001
+#define PI 3.14159265358979323846
 
-long double pi(int N) {
-    long double sum = 0.0L;
+double pi(int N) {
+    double sum = 0.0;
+    double t0, t1, t2, t3, t4;
     for (float i = 0.0; i < N; i++) {
-        sum += (pow(16.0L,(-1*i)))*((4.0L/(8.0L*i + 1.0L)) - (2.0L/(8.0L*i + 4.0L)) - (1.0L/(8.0L*i + 5.0L))
-               - (1.0L/(8.0L*i + 6.0L)));
+        t0 = 1/(pow(16.0,i));
+        t1 = (4.0/(8.0*i + 1.0));
+        t2 = (2.0/(8.0*i + 4.0));
+        t3 = (1.0/(8.0*i + 5.0));
+        t4 = (1.0/(8.0*i + 6.0));
+        t0 = (t0*SCORE)/SCORE;
+        t1 = (t1*SCORE)/SCORE;
+        t2 = (t2*SCORE)/SCORE;
+        t3 = (t3*SCORE)/SCORE;
+        t4 = (t4*SCORE)/SCORE;
+        sum += (t0)*(t1 - t2 - t3 - t4);
     }
     return sum;
 }
 
-int pi_n(long double& remains) {
-    int num = static_cast<int>(remains*16.0L);
-    // cout << num << " " << remains << endl;
-    remains = remains*16.0L - static_cast<long double>(num);    
+int pi_n(double& remains) {
+    int num = static_cast<int>(remains*16);
+    cout << setprecision(9) << num << " " << remains << endl;
+    remains = remains*16 - static_cast<double>(num);    
     return num;
 }
 
@@ -30,9 +42,10 @@ char dec_to_hex(const int dec) {
 
 int main() {
     cout << "3,";
-    long double remains = pi(N_ITERATIONS) - INT_PART_PI;
+    // double remains = pi(N_ITERATIONS) - INT_PART_PI;
+    double remains = PI - INT_PART_PI;
     for (int i = 1; i < 30; i++) {
-        cout << dec_to_hex(pi_n(remains));
+        // cout << dec_to_hex(pi_n(remains));
         dec_to_hex(pi_n(remains));
     }
     cout << endl;
